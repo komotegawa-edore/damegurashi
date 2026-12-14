@@ -44,7 +44,6 @@ let penDismissed=false;const penBin=document.querySelector('.pen-bin');const fol
 function followScroll(){const visible=heroSection.getBoundingClientRect().bottom<window.innerHeight*.65;follower.classList.toggle('is-visible',visible&&!penDismissed);penBin.hidden=!visible}
 window.addEventListener('scroll',followScroll,{passive:true});followScroll();
 setInterval(()=>{if(!follower.classList.contains('is-visible')||matchMedia('(prefers-reduced-motion: reduce)').matches)return;frame=(frame+1)%8;sprite.style.backgroundPosition=(frame%4*100/3)+'% '+(Math.floor(frame/4)*100)+'%'},150);
-let touchStartY=null;heroSection.addEventListener('touchstart',e=>{if(e.touches.length===1&&heroSection.getBoundingClientRect().top>=-80)touchStartY=e.touches[0].clientY;else touchStartY=null},{passive:true});heroSection.addEventListener('touchend',e=>{if(touchStartY!==null&&e.changedTouches.length&&touchStartY-e.changedTouches[0].clientY>70){document.querySelector('#stories').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}touchStartY=null},{passive:true});
 
 // Pointer dragging and autonomous wandering share the same position.
 let penX=0,penY=0,penTarget=null,penReady=false,penDragging=false,dragDX=0,dragDY=0,penLast=0;
